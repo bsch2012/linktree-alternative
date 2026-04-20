@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { SubscribeModal, hasResourceAccess } from "./SubscribeModal";
-import { siteConfig, type Resource } from "@/config/site.config";
+import { siteConfig, withBasePath, type Resource } from "@/config/site.config";
 
 // Custom icon component - stroke-based for consistent outline style
 function ExternalLinkIcon() {
@@ -44,6 +44,7 @@ function ResourceCardComponent({
 }) {
   const isLive = card.badge === "live";
   const badgeText = card.badge === "coming-soon" ? "Coming Soon" : "Live";
+  const [isHovered, setIsHovered] = useState(false);
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -59,16 +60,36 @@ function ResourceCardComponent({
     }
   };
 
+  const mediaSrc = isHovered && card.imageHover ? card.imageHover : card.mediaDefault;
+
   return (
     <div
       className={`resource-card w-full flex flex-col ${isLast ? "md:col-span-2" : ""} ${isLive ? "cursor-pointer" : ""}`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       role={isLive ? "button" : undefined}
       tabIndex={isLive ? 0 : undefined}
     >
-      {/* Color fill area */}
-      <div className="h-48 relative bg-[#2a2a2a] rounded-t-[11px]">
+      {/* Media area */}
+      <div className="h-48 relative bg-[#2a2a2a] rounded-t-[11px] overflow-hidden">
+        {card.mediaType === "video" ? (
+          <video
+            src={withBasePath(card.mediaDefault)}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <img
+            src={withBasePath(mediaSrc)}
+            alt={card.title}
+            className="w-full h-full object-cover transition-opacity duration-300"
+          />
+        )}
         {/* Badge - Top Right */}
         <div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10">
           <Badge text={badgeText} variant={card.badge} />
@@ -153,3 +174,4 @@ export function FreeResources() {
     </>
   );
 }
+
