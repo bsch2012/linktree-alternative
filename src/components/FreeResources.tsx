@@ -60,8 +60,6 @@ function ResourceCardComponent({
     }
   };
 
-  const mediaSrc = isHovered && card.imageHover ? card.imageHover : card.mediaDefault;
-
   return (
     <div
       className={`resource-card w-full flex flex-col ${isLast ? "md:col-span-2" : ""} ${isLive ? "cursor-pointer" : ""}`}
@@ -81,11 +79,12 @@ function ResourceCardComponent({
             loop
             muted
             playsInline
+            aria-label={card.title}
             className="w-full h-full object-cover"
           />
         ) : (
           <img
-            src={withBasePath(mediaSrc)}
+            src={withBasePath(isHovered && card.imageHover ? card.imageHover : card.mediaDefault)}
             alt={card.title}
             className="w-full h-full object-cover transition-opacity duration-300"
           />
