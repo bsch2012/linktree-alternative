@@ -32,6 +32,12 @@ export interface Resource {
   badge: "live" | "coming-soon";
   link: string;
   buttonLabel: string;
+  /** Path to default image or video (relative to /public) */
+  mediaDefault: string;
+  /** Media type for default state */
+  mediaType: "image" | "video";
+  /** Path to hover-state image (relative to /public) */
+  imageHover: string;
 }
 
 export interface TagData {
@@ -129,6 +135,28 @@ const CATEGORY_COLORS = {
   Creator: "#FD1D1D",
   Social: "#E1306C",
 };
+
+// ============================================
+// BASE PATH UTILITIES
+// ============================================
+
+/**
+ * Returns the base path configured in next.config.ts.
+ * Update this to match the `basePath` value there.
+ */
+export function getBasePath(): string {
+  return "/linktree-alternative";
+}
+
+/**
+ * Prepends the configured base path to an asset path.
+ * Use for all image/icon src attributes in components.
+ *
+ * @example withBasePath("/images/logo.svg") => "/linktree-alternative/images/logo.svg"
+ */
+export function withBasePath(path: string): string {
+  return `${getBasePath()}${path}`;
+}
 
 export const siteConfig: SiteConfig = {
   // ============================================
@@ -236,6 +264,9 @@ export const siteConfig: SiteConfig = {
       badge: "live",
       link: "https://refer.flora.ai/bsch",
       buttonLabel: "Explore Flora",
+      mediaDefault: "/images/placeholder-resource-01.svg",
+      mediaType: "image",
+      imageHover: "/images/placeholder-resource-02.svg",
     },
     {
       id: "openart",
@@ -245,6 +276,9 @@ export const siteConfig: SiteConfig = {
       badge: "live",
       link: "https://openart.ai/home?utm_source=tolt&utm_medium=affiliate&utm_campaign=affiliate-tolt--acq-web&ref=bsch",
       buttonLabel: "Try OpenArt",
+      mediaDefault: "/images/placeholder-resource-02.svg",
+      mediaType: "image",
+      imageHover: "/images/placeholder-resource-01.svg",
     },
   ],
 
@@ -255,7 +289,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "tool-1",
       name: "Flora Fauna",
-      icon: "/icons/tech/command/placeholder.svg",
+      icon: "/icons/tech/command/flora-fauna.svg",
       url: "https://refer.flora.ai/bsch",
       description: "Visual system builder for creative campaigns",
       tags: [
@@ -266,7 +300,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "tool-2",
       name: "OpenArt",
-      icon: "/icons/tech/command/placeholder.svg",
+      icon: "/icons/tech/command/openart.svg",
       url: "https://openart.ai/home?utm_source=tolt&utm_medium=affiliate&utm_campaign=affiliate-tolt--acq-web&ref=bsch",
       description: "AI image generation and creative tools",
       tags: [
@@ -277,7 +311,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "tool-3",
       name: "Instagram",
-      icon: "/icons/tech/command/placeholder.svg",
+      icon: "/icons/tech/command/instagram.svg",
       url: "https://www.instagram.com/bsch.vault/",
       description: "Follow for AI visual content and updates",
       tags: [
@@ -288,7 +322,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "tool-4",
       name: "TikTok",
-      icon: "/icons/tech/command/placeholder.svg",
+      icon: "/icons/tech/command/tiktok.svg",
       url: "https://www.tiktok.com/@bsch.vault",
       description: "Short-form AI visual content",
       tags: [
@@ -299,7 +333,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "tool-5",
       name: "Twitter/X",
-      icon: "/icons/tech/command/placeholder.svg",
+      icon: "/icons/tech/command/twitter-x.svg",
       url: "https://x.com/baskojpeg",
       description: "AI art and visual exploration updates",
       tags: [
