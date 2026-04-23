@@ -1,2 +1,0 @@
-:HL["/linktree-alternative/_next/static/chunks/d3a45baddc1fd700.css","style"]
-0:{"buildId":"_qK7349a5-6MQxIgP4kuS","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
